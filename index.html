@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FarTopia Private Server</title>
+<meta name="claude:search" content="Halaman landing untuk FarTopia, server pribadi Growtopia. Pengunjung bisa bergabung ke Discord dan memilih tombol unduhan atau host untuk Android, iOS, dan PC. Tampilan gelap bergaya piksel dengan judul oranye, putih, dan hitam.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Luckiest+Guy&family=Nunito:wght@600;800&display=swap">
+<style>
+:root{
+  --bg:#120a05; --bg2:#241206; --orange:#ff8a1f; --orange-d:#c85a00;
+  --white:#fff; --black:#000; --text:#fff3e6; --muted:#d9b99a; --border:#ff8a1f;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{
+  margin:0; min-height:100vh; color:var(--text);
+  font-family:"Nunito",system-ui,sans-serif; font-weight:600;
+  background:var(--bg);
+  display:flex; justify-content:center;
+}
+main{position:relative; z-index:1; width:100%; max-width:520px; padding:44px 20px 32px; text-align:center}
+.scene{position:fixed; inset:0; z-index:0; overflow:hidden; pointer-events:none;
+  background:linear-gradient(180deg,rgba(18,10,5,.55),rgba(18,10,5,.35) 40%,rgba(18,10,5,.75)),
+  linear-gradient(180deg,#3d0e0a 0%,#a32c0e 38%,#ff8a1f 72%,#ffc760 100%)}
+.scene svg{position:absolute; height:auto; image-rendering:pixelated}
+.dragon{top:calc(10px + env(safe-area-inset-top,0px)); left:-14px; width:min(52vw,270px); opacity:.95; animation:drift 6s ease-in-out infinite alternate}
+.hand{bottom:0; left:-6px; width:min(26vw,130px)}
+.sword{bottom:-12px; right:6px; width:min(15vw,76px); transform:rotate(16deg)}
+@keyframes drift{to{transform:translate(8px,10px)}}
+.logo{display:flex; justify-content:center; align-items:center; gap:.015em; margin:32px auto 0; font-family:"Luckiest Guy","Lilita One","Arial Black",sans-serif; font-weight:400; font-size:clamp(40px,14.5vw,72px); line-height:1}
+.logo .ch{display:inline-block; color:#fff; -webkit-text-stroke:.16em #fbb912; paint-order:stroke fill; text-shadow:0 .035em 0 #eaa200, 0 .07em 0 #d68d00, 0 .105em 0 #bd7500, 0 .17em .1em rgba(0,0,0,.55); transform:translateY(var(--y)) rotate(var(--r)); animation:bob 2.8s ease-in-out infinite; animation-delay:calc(var(--i)*.12s)}
+.logo .ch:nth-of-type(n+4){-webkit-text-stroke-color:#ff8a1f; text-shadow:0 .035em 0 #e0700a, 0 .07em 0 #c25a00, 0 .105em 0 #9c4500, 0 .17em .1em rgba(0,0,0,.55)}
+.logo .sp{display:block; flex:none; width:.34em; height:.34em; background:#ffe27a; clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%); filter:drop-shadow(0 0 6px #ff8a1f); margin:0 .14em}
+.logo .sp:first-child{align-self:flex-start; margin-top:.1em}
+.logo .sp:last-child{align-self:flex-end; margin-bottom:.1em; width:.26em; height:.26em}
+@keyframes bob{50%{transform:translateY(calc(var(--y) - .05em)) rotate(var(--r))}}
+@media (prefers-reduced-motion:reduce){.logo .ch{animation:none}}
+.sub{
+  display:inline-block; position:relative; z-index:2; margin:-8px 0 0; padding:5px 26px 7px; transform:rotate(-2deg);
+  font-family:"Lilita One",sans-serif; font-size:22px; letter-spacing:.06em; color:var(--white);
+  background:linear-gradient(#ff9f2e,#e06a00); border:3px solid #000; border-radius:4px;
+  text-shadow:0 2px 0 #000; box-shadow:0 4px 0 #000;
+}
+.tag{margin:64px 0 12px; font-size:15px; color:var(--muted); letter-spacing:.14em}
+.btn{
+  display:flex; align-items:center; text-decoration:none; color:var(--white);
+  background:linear-gradient(160deg,#2a1204,#0d0603);
+  border:3px solid #000; border-radius:12px;
+  box-shadow:0 4px 0 #c96f00, 0 0 0 2px var(--orange), 0 10px 18px rgba(0,0,0,.55);
+  transition:transform .12s, filter .12s;
+}
+.btn:hover,.btn:focus-visible{filter:brightness(1.2); transform:translateY(-2px); outline:none}
+.btn:focus-visible{outline:3px solid var(--white); outline-offset:3px}
+.btn:active{transform:translateY(2px) scale(.98)}
+.discord{justify-content:space-between; gap:10px; padding:8px 14px; text-align:left; max-width:290px; margin:0 auto; background:linear-gradient(160deg,#ffa52e,#d95f00)}
+.discord strong{display:block; font-size:16px; font-weight:800; text-align:center; text-shadow:0 2px 0 #000}
+.discord span.d{display:block; font-size:11px; color:#fff; text-align:center; text-shadow:0 1px 0 #000}
+.discord .mid{flex:1}
+.discord svg{width:22px; height:22px; flex:none; fill:#fff}
+.discord .go{font-size:22px; color:#fff; flex:none}
+.hd{display:flex; align-items:center; gap:10px; max-width:290px; margin:18px auto 10px; font-family:"Lilita One",sans-serif; font-size:15px; letter-spacing:.08em; color:#fff; text-shadow:0 2px 0 #000}
+.hd::before,.hd::after{content:""; flex:1; height:6px; border-top:2px solid #000; border-bottom:2px solid #000; background:var(--orange)}
+.grid{display:grid; grid-template-columns:repeat(3,1fr); gap:9px; margin:0 auto; max-width:290px}
+.cell{flex-direction:column; justify-content:center; min-height:66px; padding:6px 2px; gap:4px; font-weight:800; font-size:10.5px; line-height:1.1; border-radius:10px; border-width:2px; box-shadow:0 3px 0 #c96f00, 0 0 0 2px var(--orange), 0 8px 14px rgba(0,0,0,.5)}
+.cell svg{width:24px; height:24px; padding:4px; border-radius:7px; background:linear-gradient(#ffc13a,#e06a00); border:2px solid #000; stroke:#1a0c06; fill:none; stroke-width:2.8; stroke-linecap:round; stroke-linejoin:round}
+.foot{margin-top:22px; font-size:11px; color:#ffe2bd; letter-spacing:.2em; text-shadow:0 1px 0 #000}
+.scene::after{content:""; position:absolute; inset:0;
+  background-image:radial-gradient(3px 3px at 12% 90%,#ffd23a,transparent),radial-gradient(2px 2px at 34% 75%,#ff8a1f,transparent),radial-gradient(3px 3px at 58% 95%,#ffd23a,transparent),radial-gradient(2px 2px at 78% 80%,#ff8a1f,transparent),radial-gradient(3px 3px at 92% 92%,#ffd23a,transparent);
+  background-size:100% 70%; background-repeat:repeat-y; animation:rise 9s linear infinite}
+@keyframes rise{to{background-position:0 -70vh}}
+@media (prefers-reduced-motion:reduce){.scene::after{animation:none}}
+.guide{margin-top:16px; padding:22px 14px 18px; background:rgba(18,10,5,.84); border:3px solid #000; border-radius:16px; box-shadow:0 5px 0 #c96f00, 0 0 0 2px var(--orange), 0 14px 24px rgba(0,0,0,.55)}
+.eyebrow{display:flex; align-items:center; justify-content:center; gap:10px; font-family:"Lilita One",sans-serif; font-size:13px; letter-spacing:.12em; color:var(--orange)}
+.eyebrow::before{content:""; width:22px; height:4px; border-radius:2px; background:var(--orange)}
+.guide h2{margin:8px 0 8px; font-family:"Lilita One",sans-serif; font-weight:400; font-size:clamp(24px,7.4vw,34px); line-height:1.1; color:#fff; text-shadow:0 3px 0 #000}
+.guide .lead{margin:0 auto 14px; max-width:34ch; font-size:13.5px; line-height:1.5; color:var(--muted)}
+.steps{display:grid; grid-template-columns:1fr 1fr; gap:8px}
+.step{display:grid; grid-template-columns:28px 1fr; column-gap:8px; align-items:start; text-align:left; padding:8px; background:rgba(255,138,31,.09); border:2px solid rgba(255,138,31,.65); border-radius:10px}
+.coin{grid-row:1 / span 2; width:28px; height:28px; display:grid; place-items:center; border-radius:50%; font-family:"Lilita One",sans-serif; font-size:14px; color:#4a2406; background:radial-gradient(circle at 35% 30%,#ffe67a,#ffb810 70%); border:2px solid #6b3a0e; box-shadow:0 2px 0 #6b3a0e}
+.step h3{margin:0 0 2px; font-family:"Lilita One",sans-serif; font-weight:400; font-size:13px; line-height:1.15; color:#ffd23a; text-shadow:0 1px 0 #000}
+.step p{margin:0; font-size:11px; line-height:1.35; color:var(--text)}
+.guide .hd,.guide .grid{max-width:none}
+.guide .hd{margin:0 0 10px}
+.step b{color:#ffb21f}
+.guide.flat{margin-top:26px; padding:0; background:none; border:0; box-shadow:none}
+.flat .lead{color:#fff3e6; text-shadow:0 1px 2px #000,0 0 8px rgba(0,0,0,.7)}
+.flat .step{background:rgba(18,10,5,.84); box-shadow:0 3px 0 rgba(0,0,0,.5)}
+.foot b{color:var(--orange)}
+.note{margin-top:10px; font-size:12px; color:#9c7d62; letter-spacing:0}
+@media (prefers-reduced-motion:reduce){.dragon{animation:none}}
+@media (prefers-color-scheme: dark){:root{color-scheme:dark}}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}}
+/* responsive: HP / tablet / laptop / PC */
+.discord.wa{margin:12px 0 0; background:linear-gradient(160deg,#2fe074,#0f8f46)}
+main{max-width:560px; padding:48px 18px 40px}
+.logo{font-size:clamp(42px,15.2vw,76px)}
+.sub{font-size:clamp(22px,6vw,30px); padding:6px 30px 8px}
+.tag{font-size:clamp(15px,4vw,19px); margin:70px 0 16px}
+.discord,.grid,.hd{max-width:none}
+.discord{padding:13px 18px; gap:14px}
+.discord strong{font-size:clamp(19px,5vw,26px)}
+.discord span.d{font-size:clamp(12.5px,3.4vw,16px)}
+.discord svg{width:30px; height:30px}
+.discord .go{font-size:30px}
+.guide{margin-top:20px; padding:20px 16px}
+.hd{font-size:clamp(16px,4.4vw,21px); margin:0 0 14px}
+.grid{gap:12px}
+.cell{min-height:clamp(88px,26vw,128px); gap:8px; padding:10px 4px; font-size:clamp(12px,3.4vw,16px); border-radius:12px; border-width:3px}
+.cell svg{width:clamp(32px,9vw,44px); height:clamp(32px,9vw,44px); padding:clamp(5px,1.5vw,8px)}
+.eyebrow{font-size:clamp(13px,3.6vw,16px)}
+.guide h2{font-size:clamp(26px,8vw,42px); margin:10px 0}
+.guide .lead{font-size:clamp(14px,3.8vw,17px); max-width:40ch; margin-bottom:18px}
+.steps{gap:12px}
+.step{grid-template-columns:32px 1fr; column-gap:10px; padding:11px}
+.coin{width:32px; height:32px; font-size:16px}
+.step h3{font-size:clamp(14.5px,4vw,18px); margin-bottom:4px}
+.step p{font-size:clamp(12px,3.3vw,15px); line-height:1.45}
+.foot{font-size:clamp(11.5px,3vw,14px); margin-top:32px}
+.note{font-size:13px}
+@media (min-width:700px){
+  main{max-width:720px; padding-top:64px}
+  .logo{font-size:92px}
+  .steps{grid-template-columns:repeat(3,1fr)}
+  .step{grid-template-columns:40px 1fr; padding:14px}
+  .coin{width:40px; height:40px; font-size:19px}
+  .cell{min-height:124px; font-size:16px}
+  .dragon{width:340px}.hand{width:160px}.sword{width:90px}
+}
+@media (min-width:1100px){
+  main{max-width:840px}
+  .logo{font-size:108px}
+  .sub{font-size:32px}
+  .tag{font-size:20px}
+  .cell{min-height:140px; font-size:17px}
+  .dragon{width:460px}.hand{width:220px}.sword{width:120px}
+}
+</style>
+</head>
+<body>
+<div class="scene" aria-hidden="true"><svg class="dragon" viewBox="0 0 33 17" shape-rendering="crispEdges" aria-hidden="true"><rect x="1" y="0" width="2" height="1" fill="#ffd23a"/><rect x="0" y="1" width="2" height="1" fill="#ffd23a"/><rect x="2" y="1" width="1" height="1" fill="#ff8a1f"/><rect x="3" y="1" width="1" height="1" fill="#ffd23a"/><rect x="1" y="2" width="1" height="1" fill="#ffd23a"/><rect x="2" y="2" width="2" height="1" fill="#ff8a1f"/><rect x="4" y="2" width="2" height="1" fill="#c4290f"/><rect x="0" y="3" width="2" height="1" fill="#ffd23a"/><rect x="2" y="3" width="2" height="1" fill="#ff8a1f"/><rect x="4" y="3" width="1" height="1" fill="#c4290f"/><rect x="5" y="3" width="1" height="1" fill="#ff8a1f"/><rect x="6" y="3" width="2" height="1" fill="#1a0c06"/><rect x="1" y="4" width="1" height="1" fill="#ffd23a"/><rect x="2" y="4" width="2" height="1" fill="#ff8a1f"/><rect x="4" y="4" width="2" height="1" fill="#c4290f"/><rect x="6" y="4" width="2" height="1" fill="#5a5a4e"/><rect x="8" y="4" width="2" height="1" fill="#1a0c06"/><rect x="2" y="5" width="2" height="1" fill="#ff8a1f"/><rect x="4" y="5" width="1" height="1" fill="#c4290f"/><rect x="5" y="5" width="2" height="1" fill="#5a5a4e"/><rect x="7" y="5" width="1" height="1" fill="#34342c"/><rect x="8" y="5" width="2" height="1" fill="#5a5a4e"/><rect x="10" y="5" width="3" height="1" fill="#1a0c06"/><rect x="3" y="6" width="1" height="1" fill="#ff8a1f"/><rect x="4" y="6" width="2" height="1" fill="#c4290f"/><rect x="6" y="6" width="3" height="1" fill="#5a5a4e"/><rect x="9" y="6" width="1" height="1" fill="#34342c"/><rect x="10" y="6" width="3" height="1" fill="#5a5a4e"/><rect x="13" y="6" width="2" height="1" fill="#1a0c06"/><rect x="4" y="7" width="1" height="1" fill="#1a0c06"/><rect x="5" y="7" width="3" height="1" fill="#5a5a4e"/><rect x="8" y="7" width="1" height="1" fill="#c4290f"/><rect x="9" y="7" width="6" height="1" fill="#5a5a4e"/><rect x="15" y="7" width="2" height="1" fill="#1a0c06"/><rect x="5" y="8" width="1" height="1" fill="#1a0c06"/><rect x="6" y="8" width="12" height="1" fill="#5a5a4e"/><rect x="18" y="8" width="2" height="1" fill="#1a0c06"/><rect x="6" y="9" width="1" height="1" fill="#1a0c06"/><rect x="7" y="9" width="1" height="1" fill="#34342c"/><rect x="8" y="9" width="4" height="1" fill="#5a5a4e"/><rect x="12" y="9" width="1" height="1" fill="#c4290f"/><rect x="13" y="9" width="7" height="1" fill="#5a5a4e"/><rect x="20" y="9" width="3" height="1" fill="#1a0c06"/><rect x="7" y="10" width="2" height="1" fill="#1a0c06"/><rect x="9" y="10" width="14" height="1" fill="#5a5a4e"/><rect x="23" y="10" width="2" height="1" fill="#1a0c06"/><rect x="9" y="11" width="2" height="1" fill="#1a0c06"/><rect x="11" y="11" width="10" height="1" fill="#5a5a4e"/><rect x="21" y="11" width="1" height="1" fill="#ff8a1f"/><rect x="22" y="11" width="3" height="1" fill="#5a5a4e"/><rect x="25" y="11" width="2" height="1" fill="#1a0c06"/><rect x="11" y="12" width="2" height="1" fill="#1a0c06"/><rect x="13" y="12" width="14" height="1" fill="#5a5a4e"/><rect x="27" y="12" width="3" height="1" fill="#1a0c06"/><rect x="13" y="13" width="3" height="1" fill="#1a0c06"/><rect x="16" y="13" width="14" height="1" fill="#5a5a4e"/><rect x="30" y="13" width="2" height="1" fill="#1a0c06"/><rect x="15" y="14" width="3" height="1" fill="#1a0c06"/><rect x="18" y="14" width="6" height="1" fill="#5a5a4e"/><rect x="24" y="14" width="2" height="1" fill="#1a0c06"/><rect x="26" y="14" width="1" height="1" fill="#5a5a4e"/><rect x="27" y="14" width="1" height="1" fill="#fff4d6"/><rect x="28" y="14" width="1" height="1" fill="#5a5a4e"/><rect x="29" y="14" width="1" height="1" fill="#fff4d6"/><rect x="30" y="14" width="1" height="1" fill="#5a5a4e"/><rect x="31" y="14" width="1" height="1" fill="#1a0c06"/><rect x="17" y="15" width="10" height="1" fill="#1a0c06"/><rect x="27" y="15" width="1" height="1" fill="#fff4d6"/><rect x="28" y="15" width="1" height="1" fill="#1a0c06"/><rect x="29" y="15" width="1" height="1" fill="#fff4d6"/><rect x="30" y="15" width="1" height="1" fill="#1a0c06"/><rect x="31" y="15" width="1" height="1" fill="#fff4d6"/><rect x="32" y="15" width="1" height="1" fill="#1a0c06"/><rect x="27" y="16" width="1" height="1" fill="#1a0c06"/><rect x="28" y="16" width="1" height="1" fill="#fff4d6"/><rect x="29" y="16" width="1" height="1" fill="#1a0c06"/><rect x="30" y="16" width="1" height="1" fill="#fff4d6"/><rect x="31" y="16" width="1" height="1" fill="#1a0c06"/></svg><svg class="hand" viewBox="0 0 14 14" shape-rendering="crispEdges" aria-hidden="true"><rect x="6" y="0" width="3" height="1" fill="#8a4a14"/><rect x="4" y="1" width="2" height="1" fill="#8a4a14"/><rect x="6" y="1" width="3" height="1" fill="#cf8330"/><rect x="9" y="1" width="2" height="1" fill="#8a4a14"/><rect x="3" y="2" width="1" height="1" fill="#8a4a14"/><rect x="4" y="2" width="2" height="1" fill="#cf8330"/><rect x="6" y="2" width="3" height="1" fill="#8a4a14"/><rect x="9" y="2" width="2" height="1" fill="#cf8330"/><rect x="11" y="2" width="1" height="1" fill="#8a4a14"/><rect x="2" y="3" width="1" height="1" fill="#8a4a14"/><rect x="3" y="3" width="1" height="1" fill="#cf8330"/><rect x="4" y="3" width="1" height="1" fill="#8a4a14"/><rect x="10" y="3" width="1" height="1" fill="#8a4a14"/><rect x="11" y="3" width="1" height="1" fill="#cf8330"/><rect x="12" y="3" width="1" height="1" fill="#8a4a14"/><rect x="2" y="4" width="1" height="1" fill="#8a4a14"/><rect x="3" y="4" width="1" height="1" fill="#cf8330"/><rect x="4" y="4" width="1" height="1" fill="#8a4a14"/><rect x="11" y="4" width="2" height="1" fill="#8a4a14"/><rect x="2" y="5" width="1" height="1" fill="#8a4a14"/><rect x="3" y="5" width="1" height="1" fill="#cf8330"/><rect x="4" y="5" width="1" height="1" fill="#8a4a14"/><rect x="10" y="5" width="1" height="1" fill="#8a4a14"/><rect x="11" y="5" width="1" height="1" fill="#cf8330"/><rect x="12" y="5" width="1" height="1" fill="#8a4a14"/><rect x="3" y="6" width="1" height="1" fill="#8a4a14"/><rect x="4" y="6" width="2" height="1" fill="#cf8330"/><rect x="6" y="6" width="1" height="1" fill="#8a4a14"/><rect x="9" y="6" width="2" height="1" fill="#8a4a14"/><rect x="11" y="6" width="1" height="1" fill="#cf8330"/><rect x="12" y="6" width="1" height="1" fill="#8a4a14"/><rect x="3" y="7" width="2" height="1" fill="#8a4a14"/><rect x="5" y="7" width="2" height="1" fill="#cf8330"/><rect x="7" y="7" width="2" height="1" fill="#8a4a14"/><rect x="9" y="7" width="2" height="1" fill="#cf8330"/><rect x="11" y="7" width="2" height="1" fill="#8a4a14"/><rect x="4" y="8" width="2" height="1" fill="#8a4a14"/><rect x="6" y="8" width="5" height="1" fill="#cf8330"/><rect x="11" y="8" width="3" height="1" fill="#8a4a14"/><rect x="5" y="9" width="2" height="1" fill="#8a4a14"/><rect x="7" y="9" width="6" height="1" fill="#cf8330"/><rect x="13" y="9" width="1" height="1" fill="#8a4a14"/><rect x="5" y="10" width="2" height="1" fill="#8a4a14"/><rect x="7" y="10" width="5" height="1" fill="#cf8330"/><rect x="12" y="10" width="2" height="1" fill="#8a4a14"/><rect x="6" y="11" width="2" height="1" fill="#8a4a14"/><rect x="8" y="11" width="4" height="1" fill="#cf8330"/><rect x="12" y="11" width="1" height="1" fill="#8a4a14"/><rect x="6" y="12" width="2" height="1" fill="#8a4a14"/><rect x="8" y="12" width="4" height="1" fill="#cf8330"/><rect x="12" y="12" width="1" height="1" fill="#8a4a14"/><rect x="6" y="13" width="7" height="1" fill="#1a0c06"/></svg><svg class="sword" viewBox="0 0 7 17" shape-rendering="crispEdges" aria-hidden="true"><rect x="2" y="0" width="1" height="1" fill="#ffd23a"/><rect x="1" y="1" width="1" height="1" fill="#ffd23a"/><rect x="2" y="1" width="1" height="1" fill="#ff8a1f"/><rect x="3" y="1" width="1" height="1" fill="#ffd23a"/><rect x="1" y="2" width="1" height="1" fill="#ff8a1f"/><rect x="2" y="2" width="1" height="1" fill="#c4290f"/><rect x="3" y="2" width="1" height="1" fill="#ff8a1f"/><rect x="4" y="2" width="1" height="1" fill="#34342c"/><rect x="1" y="3" width="1" height="1" fill="#c4290f"/><rect x="2" y="3" width="2" height="1" fill="#5a5a4e"/><rect x="4" y="3" width="1" height="1" fill="#34342c"/><rect x="1" y="4" width="1" height="1" fill="#5a5a4e"/><rect x="2" y="4" width="1" height="1" fill="#c4290f"/><rect x="3" y="4" width="1" height="1" fill="#5a5a4e"/><rect x="4" y="4" width="1" height="1" fill="#34342c"/><rect x="1" y="5" width="3" height="1" fill="#5a5a4e"/><rect x="4" y="5" width="1" height="1" fill="#34342c"/><rect x="1" y="6" width="1" height="1" fill="#5a5a4e"/><rect x="2" y="6" width="1" height="1" fill="#c4290f"/><rect x="3" y="6" width="1" height="1" fill="#5a5a4e"/><rect x="4" y="6" width="1" height="1" fill="#34342c"/><rect x="1" y="7" width="3" height="1" fill="#5a5a4e"/><rect x="4" y="7" width="1" height="1" fill="#34342c"/><rect x="1" y="8" width="3" height="1" fill="#5a5a4e"/><rect x="4" y="8" width="1" height="1" fill="#34342c"/><rect x="1" y="9" width="2" height="1" fill="#5a5a4e"/><rect x="3" y="9" width="1" height="1" fill="#c4290f"/><rect x="4" y="9" width="1" height="1" fill="#34342c"/><rect x="1" y="10" width="3" height="1" fill="#5a5a4e"/><rect x="4" y="10" width="1" height="1" fill="#34342c"/><rect x="1" y="11" width="3" height="1" fill="#5a5a4e"/><rect x="4" y="11" width="1" height="1" fill="#34342c"/><rect x="0" y="12" width="7" height="1" fill="#1a0c06"/><rect x="1" y="13" width="3" height="1" fill="#8a4a14"/><rect x="1" y="14" width="1" height="1" fill="#8a4a14"/><rect x="2" y="14" width="1" height="1" fill="#cf8330"/><rect x="3" y="14" width="1" height="1" fill="#8a4a14"/><rect x="1" y="15" width="3" height="1" fill="#8a4a14"/><rect x="1" y="16" width="1" height="1" fill="#8a4a14"/><rect x="2" y="16" width="1" height="1" fill="#1a0c06"/><rect x="3" y="16" width="1" height="1" fill="#8a4a14"/></svg></div>
+<main>
+  <h1 class="logo" aria-label="FarTopia"><i class="sp" aria-hidden="true"></i><span class="ch" aria-hidden="true" style="--i:0;--r:-4deg;--y:.03em">F</span><span class="ch" aria-hidden="true" style="--i:1;--r:3deg;--y:-.03em">A</span><span class="ch" aria-hidden="true" style="--i:2;--r:-3deg;--y:.02em">R</span><span class="ch" aria-hidden="true" style="--i:3;--r:4deg;--y:-.02em">T</span><span class="ch" aria-hidden="true" style="--i:4;--r:-3deg;--y:.03em">O</span><span class="ch" aria-hidden="true" style="--i:5;--r:3deg;--y:-.03em">P</span><span class="ch" aria-hidden="true" style="--i:6;--r:-4deg;--y:.02em">I</span><span class="ch" aria-hidden="true" style="--i:7;--r:3deg;--y:-.02em">A</span><i class="sp" aria-hidden="true"></i></h1>
+  <div class="sub">★ Private Server ★</div>
+  <p class="tag">Main · Terhubung · Seru bareng</p>
+
+  <a class="btn discord" href="https://discord.gg/RDgFg437R" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.2.5a18 18 0 0 0-4.4 0L10.6 3a19.8 19.8 0 0 0-4.9 1.4C2.6 9 1.8 13.5 2.200 17.900a19.900 19.900 0 0 0 6 3l1.300-2.100a13 13 0 0 1-2-.9l.5-.4a14.200 14.200 0 0 0 12 0l.5.400c-.6.400-1.300.700-2 .900l1.300 2.100a19.900 19.900 0 0 0 6-3c.5-5.100-.8-9.600-3.500-13.500ZM9 15.200c-1.200 0-2.100-1-2.100-2.300S7.800 10.600 9 10.600s2.100 1 2.100 2.300-.9 2.300-2.100 2.300Zm6 0c-1.200 0-2.100-1-2.100-2.300s.9-2.300 2.100-2.300 2.100 1 2.100 2.300-.9 2.300-2.100 2.300Z"/></svg>
+    <div class="mid"><strong>Join Discord</strong><span class="d">Jadi bagian dari komunitas kami!</span></div>
+    <span class="go" aria-hidden="true">›</span>
+  </a>
+
+  <a class="btn discord wa" href="https://chat.whatsapp.com/FpfNIqJ3RUQ6C1PIw7qItH" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.2.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.8-.1 1.4Z"/></svg>
+    <div class="mid"><strong>Join Grup WhatsApp</strong><span class="d">Info terbaru dan ngobrol bareng member</span></div>
+    <span class="go" aria-hidden="true">›</span>
+  </a>
+
+  <section class="guide" aria-label="Pilih host">
+  <div class="hd">Pilih Host</div>
+  <div class="grid">
+    <a class="btn cell" href="https://discord.gg/RDgFg437R" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>
+      <span>Download<br>APK</span>
+    </a>
+    <a class="btn cell" href="https://discord.gg/RDgFg437R" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+      <span>Link<br>Host</span>
+    </a>
+    <a class="btn cell" href="https://discord.gg/RDgFg437R" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3 5 14h6l-1 7 8-11h-6l1-7Z"/></svg>
+      <span>Link<br>Power Tunnel</span>
+    </a>
+    <a class="btn cell" href="https://discord.gg/RDgFg437R" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/></svg>
+      <span>Link<br>Surge / iOS</span>
+    </a>
+    <a class="btn cell" href="https://discord.gg/RDgFg437R" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 7 14 7-14"/></svg>
+      <span>Link<br>V - Host</span>
+    </a>
+    <a class="btn cell" href="https://discord.gg/RDgFg437R" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+      <span>Link<br>Windows / PC</span>
+    </a>
+  </div>
+  </section>
+
+  <section class="guide flat" aria-labelledby="gt">
+    <div class="eyebrow">New Player Di Fartopia?</div>
+    <h2 id="gt">Mulai Profit dengan Langkah Berikut</h2>
+    <p class="lead">Profitan di bawah ini bisa kalian gunakan dan kembangkan untuk mendapatkan Lock di game ini:</p>
+    <div class="steps">
+      <div class="step"><div class="coin">1</div><h3>Bfg &amp; Farming</h3><p>Tanam, Panen, Break, Jualan</p></div>
+      <div class="step"><div class="coin">2</div><h3>Fishing And Sell</h3><p>Mancing, Dapet Ikan, Jual Ikan</p></div>
+      <div class="step"><div class="coin">3</div><h3>Event Hunter</h3><p>Ikut Event Bulanan, Dapet Hadiah Menarik, dan tukarkan di <b>/Exchange</b></p></div>
+      <div class="step"><div class="coin">4</div><h3>Job</h3><p>Menggunakan Jasa Job, kerjakan sesuai Job yang dipilih</p></div>
+      <div class="step"><div class="coin">5</div><h3>Geiger Hunter</h3><p>Pergi ke world khusus Geiger, berburu Crystal, jual Crystal di <b>/Exchange</b>, dapet Lock</p></div>
+      <div class="step"><div class="coin">6</div><h3>Ghost Hunter</h3><p>Pergi ke world khusus berburu hantu, lakukan Ghost Hunter, jual Ghost di <b>/Exchange</b>, dapet Lock</p></div>
+    </div>
+  </section>
+
+  <div class="foot"><b>★</b> FARTOPIA · PRIVATE SERVER <b>★</b></div>
+  <div class="note">Semua tombol saat ini mengarah ke Discord.</div>
+</main>
+</body>
+</html>
